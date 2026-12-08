@@ -2,11 +2,23 @@
 
 Tuang dan Tarik is a single-page V60 and espresso workbench. Pick a recipe, compare it with an adaptation, brew against a timer, then log the measured result and one adjustment for next time.
 
+## Screenshots
+
+**Desktop:** The V60 recipe library sits beside the brew setup.
+
+![Desktop workbench with the V60 recipe library and editable brew parameters side by side](./docs/screenshots/desktop-workbench.png)
+
+**Mobile:** Kasuya's 4:6 pour schedule shows cumulative scale targets above the guided timer.
+
+<img src="./docs/screenshots/mobile-brew-guide.png" width="390" alt="Mobile 4:6 pour schedule with five cumulative scale targets and the guided brew timer">
+
 ## Run and deploy
 
 From the repository root, run `python3 -m http.server 8765 --bind 127.0.0.1` and open <http://127.0.0.1:8765/>. There are no dependencies or build step. Use HTTP rather than opening `index.html` directly: the browser fetches the recipe library as JSON.
 
 Deploy the site as static files, including `index.html`, `styles.css`, `config.mjs`, `app.mjs`, `brew.mjs`, `recipes.json` and `art/`. The provisional name lives in [`config.mjs`](./config.mjs).
+
+**Free public demo:** In the repository's **Settings → Pages**, choose **Deploy from a branch**, then **`main` → `/ (root)` → Save**. Use the `github.io` URL shown there after deployment. A custom domain isn't needed. See [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 Saved recipes and logs are local to the browser and site origin. Save explicitly before closing an adaptation. **Reset** only resets the current draft; **Duplicate** creates a separate saved adaptation. Share links carry a copy of the brew targets in the fragment, not the bean profile, private notes or logs. No account, server-side saving, or machine control.
 
