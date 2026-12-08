@@ -1,0 +1,298 @@
+[
+  {
+    "id": "hoffmann-hariology",
+    "name": "The Ultimate V60",
+    "creator": "James Hoffmann",
+    "method": "v60",
+    "style": "Two-phase pour",
+    "description": "A larger brew with a swirl at bloom and two continuous pouring phases.",
+    "verification": "verified",
+    "source": {
+      "title": "James Hoffmann – V60 Ambassador Q&A and V60 recipe!",
+      "publisher": "HARIO Europe",
+      "url": "https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-james-hoffmann",
+      "date": "2021-10-12",
+      "version": "HARIOLOGY ambassador edition",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Plastic V60, paper filter and spoon.",
+    "published": "Use a fine-medium grind and soft or bottled water. Rinse the paper and form a well in the grounds. Wet all the grounds with the bloom pour and swirl immediately. Reach 300 mL at 1:15, then slow the stream without stopping and reach 500 mL at 1:45. Stir gently in both directions, let the water drop a little, swirl, then drain.",
+    "limits": "Bloom may last up to 45 seconds. The article does not time the bloom pour itself, give an exact pouring pattern, specify the cone size, or give a drawdown deadline.",
+    "editorial": "Scale targets treat the published mL as approximate grams, excluding rinse water. Time starts with the first water. Scaling retains a 2× dose bloom and reaches 60% of the water by the first main phase.",
+    "settings": { "dose": 30, "amount": 500, "temperature": 97, "ice": 0, "bypass": 0, "bloom": 45, "finish": null, "allocation": "hoffmann" },
+    "steps": [
+      { "kind": "bloom", "grams": 60, "start": 0, "duration": null, "pattern": null, "agitation": "swirl", "note": "Wet the bed and swirl as soon as the water is in." },
+      { "kind": "pour", "grams": 240, "start": 45, "duration": 30, "pattern": null, "agitation": "none", "note": "Pour with some agitation and keep the stream going into the next phase." },
+      { "kind": "pour", "grams": 200, "start": 75, "duration": 30, "pattern": null, "agitation": "stir + swirl", "note": "Slow down. Stir in both directions, let the water level fall a little, then swirl." }
+    ]
+  },
+  {
+    "id": "kasuya-46-hariology",
+    "name": "The 4:6 Method",
+    "creator": "Tetsu Kasuya",
+    "method": "v60",
+    "style": "Pulse pour",
+    "description": "Five pours in two groups, with 40% up front and 60% divided evenly.",
+    "verification": "verified",
+    "source": {
+      "title": "Tetsu Kasuya – V60 Ambassador Q&A and V60 Recipe!",
+      "publisher": "HARIO Europe",
+      "url": "https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya",
+      "date": "2023-02-06",
+      "version": "HARIOLOGY ambassador edition",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Ceramic V60 and coarse-ground coffee; Kasuya discusses his own V60 model.",
+    "published": "Start with 50 mL, add 70 mL at 0:45 to reach 40% of the total, then add three equal 60 mL pulses at 1:30, 2:10 and 2:40. Remove the dripper at 3:30. Kasuya uses the split within the first group to aim for more sweetness or acidity, and the later group to adjust strength.",
+    "limits": "Pour durations, pattern and exact filter are not given. The creator's sensory guidance is a method-specific heuristic, not a prediction. This is not a reconstruction of the championship routine.",
+    "editorial": "Scale targets approximate grams from mL. Changing the first pulse offsets the second; the last three stay equal within scale rounding.",
+    "settings": { "dose": 20, "amount": 300, "temperature": 92, "ice": 0, "bypass": 0, "bloom": 0, "finish": 210, "allocation": "four-six" },
+    "steps": [
+      { "kind": "pour", "grams": 50, "start": 0, "duration": null, "pattern": null, "agitation": "none", "note": "First part of the 40% group." },
+      { "kind": "pour", "grams": 70, "start": 45, "duration": null, "pattern": null, "agitation": "none", "note": "Complete the first 40% of hot water." },
+      { "kind": "pour", "grams": 60, "start": 90, "duration": null, "pattern": null, "agitation": "none", "note": "Begin the three equal pulses." },
+      { "kind": "pour", "grams": 60, "start": 130, "duration": null, "pattern": null, "agitation": "none", "note": "" },
+      { "kind": "pour", "grams": 60, "start": 160, "duration": null, "pattern": null, "agitation": "none", "note": "Remove the brewer at 3:30 in this edition." }
+    ]
+  },
+  {
+    "id": "hoffmann-one-cup",
+    "name": "The One-Cup V60",
+    "creator": "James Hoffmann",
+    "method": "v60",
+    "style": "Pulse pour",
+    "description": "A smaller brew built around a bloom and four measured pulses.",
+    "verification": "verified",
+    "source": {
+      "title": "James Hoffmann – 1 Cup V60 Technique",
+      "publisher": "HARIO USA",
+      "url": "https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-1-cup-v60-technique",
+      "date": null,
+      "version": "HARIO USA's one-cup write-up",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "V60, medium-fine grind and soft, filtered water.",
+    "published": "Bloom with 50 g at timer start, swirling gently between 0:10 and 0:15. At 0:45 begin the first of four 50 g pulses. Finish the pulses at 1:00, 1:20, 1:40 and 2:00, then swirl briefly. Use freshly boiled water for lighter roasts and expect roughly three minutes to drain, with variation.",
+    "limits": "The written version does not give a temperature in degrees, a cone size, or an exact pattern for each pour.",
+    "editorial": "The timer uses three minutes as a check-in, not a cutoff; the bloom and pours scale as equal shares.",
+    "settings": { "dose": 15, "amount": 250, "temperature": null, "ice": 0, "bypass": 0, "bloom": 45, "finish": 180, "allocation": "proportional" },
+    "steps": [
+      { "kind": "bloom", "grams": 50, "start": 0, "duration": null, "pattern": null, "agitation": "swirl", "note": "Swirl gently between 0:10 and 0:15." },
+      { "kind": "pour", "grams": 50, "start": 45, "duration": 15, "pattern": null, "agitation": "none", "note": "" },
+      { "kind": "pour", "grams": 50, "start": 70, "duration": 10, "pattern": null, "agitation": "none", "note": "" },
+      { "kind": "pour", "grams": 50, "start": 90, "duration": 10, "pattern": null, "agitation": "none", "note": "" },
+      { "kind": "pour", "grams": 50, "start": 110, "duration": 10, "pattern": null, "agitation": "swirl", "note": "Swirl gently from 2:00 to 2:05." }
+    ]
+  },
+  {
+    "id": "hedrick-2021",
+    "name": "V60 Brewguide",
+    "creator": "Lance Hedrick",
+    "method": "v60",
+    "style": "Pulse pour",
+    "description": "Two small wetting pours, then two larger pours just behind center.",
+    "verification": "verified",
+    "source": {
+      "title": "HARIO V60 BREWGUIDE: Easy and Effective V60 Recipe!",
+      "publisher": "Lance Hedrick",
+      "url": "https://www.youtube.com/watch?v=Ji4lZTtRAoo",
+      "date": "2021-05-07",
+      "version": "The demonstrated recipe in the creator's video description",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "HARIO V60. The example describes 720 microns; this is not a grinder-setting conversion.",
+    "published": "Start with 20 g coffee and 340 g boiling water. Add 50 g, 50 g, 120 g and 120 g at 30-second intervals and spin after each addition. For the large pours, use a more forceful stream just behind center. The description gives a 2:30–3:30 total brewing window.",
+    "limits": "The written description does not give individual pour durations, an exact kettle temperature in degrees, cone size, or filter. This is not Hedrick's later one-pour recipe. No extraction outcome is assumed.",
+    "editorial": "Track 3:30 as a check-in. Scale each wetting pour to 2.5× the dose (as demonstrated) and divide the remainder in two.",
+    "settings": { "dose": 20, "amount": 340, "temperature": null, "ice": 0, "bypass": 0, "bloom": 30, "finish": 210, "allocation": "hedrick" },
+    "steps": [
+      { "kind": "bloom", "grams": 50, "start": 0, "duration": null, "pattern": null, "agitation": "swirl", "note": "" },
+      { "kind": "pour", "grams": 50, "start": 30, "duration": null, "pattern": null, "agitation": "swirl", "note": "Repeat the wetting pour." },
+      { "kind": "pour", "grams": 120, "start": 60, "duration": null, "pattern": "center", "agitation": "swirl", "note": "Pour just behind center, then spin." },
+      { "kind": "pour", "grams": 120, "start": 90, "duration": null, "pattern": "center", "agitation": "swirl", "note": "Repeat the large pour and spin." }
+    ]
+  },
+  {
+    "id": "kasuya-mugen-usa",
+    "name": "MUGEN One Pour",
+    "creator": "Tetsu Kasuya",
+    "method": "v60",
+    "style": "Single pour",
+    "description": "One uninterrupted pour, designed for the lower-flow MUGEN cone.",
+    "verification": "verified",
+    "source": {
+      "title": "Tetsu Kasuya – V60 Mugen Recipe",
+      "publisher": "HARIO USA",
+      "url": "https://www.hario-usa.com/blogs/recipes-and-more-from-friends/tetsu-kasuya-v60-mugen-recipe",
+      "date": null,
+      "version": "HARIO USA's 25 g example",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "V60 One Pour Dripper MUGEN. Do not assume the same flow in an ordinary V60.",
+    "published": "Use 25 g of finely ground coffee and 300 mL of water in a single pour, without a separate bloom. The US write-up gives 1:30 total.",
+    "limits": "The written recipe does not give the temperature, active pour duration, flow, pattern, or filter model.",
+    "editorial": "The app starts its timer at first water and treats the published mL as approximate grams.",
+    "settings": { "dose": 25, "amount": 300, "temperature": null, "ice": 0, "bypass": 0, "bloom": 0, "finish": 90, "allocation": "proportional" },
+    "steps": [
+      { "kind": "pour", "grams": 300, "start": 0, "duration": null, "pattern": null, "agitation": "none", "note": "Add all brewing water in one continuous pour." }
+    ]
+  },
+  {
+    "id": "rao-inspired",
+    "name": "Rao-Inspired One Pour",
+    "creator": "House editorial",
+    "method": "v60",
+    "style": "Single pour",
+    "description": "An illustrative stirred bloom and one main pour, finished with a spin.",
+    "verification": "illustrative",
+    "source": {
+      "title": "V60 Video",
+      "publisher": "Scott Rao",
+      "url": "https://www.scottrao.com/blog/2017/9/14/v60-video",
+      "date": "2017-09-15",
+      "version": "Editorial adaptation, not a transcription of the video",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "V60, paper filter and spoon.",
+    "published": "Rao distinguishes a one-main-pour café method from a two-pour method, and recommends careful prewet agitation. His separate 2016 hand-pour article suggests a 3:1 prewet by mass.",
+    "limits": "The 2017 article does not specify a complete, timed recipe. The 2016 slurry temperature is not a kettle setting.",
+    "editorial": "22 g with 352 g water, a 40-second bloom, and a final single pour are illustrative targets, not Rao's published recipe.",
+    "settings": { "dose": 22, "amount": 352, "temperature": null, "ice": 0, "bypass": 0, "bloom": 40, "finish": null, "allocation": "proportional" },
+    "steps": [
+      { "kind": "bloom", "grams": 66, "start": 0, "duration": null, "pattern": null, "agitation": "stir", "note": "Stir gently to wet any dry pockets." },
+      { "kind": "pour", "grams": 286, "start": 40, "duration": 40, "pattern": null, "agitation": "swirl", "note": "Add the remaining water in one pour, then swirl gently." }
+    ]
+  },
+  {
+    "id": "prima-fretta",
+    "name": "Japanese-Style Iced V60",
+    "creator": "Prima Coffee",
+    "method": "v60",
+    "style": "Iced",
+    "description": "Flash-chill hot coffee as it drips onto a weighed bed of ice.",
+    "verification": "partial",
+    "source": {
+      "title": "Prima Coffee – “Fretta” Iced Coffee Recipe",
+      "publisher": "HARIO USA",
+      "url": "https://www.hario-usa.com/blogs/cold-brew-recipes-and-guides/prima-coffee-fretta-iced-coffee-recipe",
+      "date": null,
+      "version": "HARIO USA's Fretta write-up with an editorial schedule",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "HARIO Fretta or a V60 on a heat-safe server with space for the ice (editorial alternative).",
+    "published": "The written source lists 31 g coffee, about 250 g ice and 250 mL hot water, with a total brew time of 2:30–3:00.",
+    "limits": "The write-up does not specify the temperature, grind, active pour times or technique. Serving ice is not part of the listed brewing budget.",
+    "editorial": "Place the ice under the dripper and tare with the ice already in place. The bloom and two timed pours below are editorial; hot mL are approximated as grams on the scale.",
+    "settings": { "dose": 31, "amount": 500, "temperature": null, "ice": 250, "bypass": 0, "bloom": 35, "finish": 180, "allocation": "proportional" },
+    "steps": [
+      { "kind": "bloom", "grams": 60, "start": 0, "duration": null, "pattern": null, "agitation": "none", "note": "Wet the bed. Ice should already be in the tared server." },
+      { "kind": "pour", "grams": 95, "start": 35, "duration": 20, "pattern": "circular", "agitation": "none", "note": "" },
+      { "kind": "pour", "grams": 95, "start": 65, "duration": 20, "pattern": "circular", "agitation": "none", "note": "When finished, stir the brewed coffee in the server before serving." }
+    ]
+  },
+  {
+    "id": "espresso-conventional",
+    "name": "Conventional Espresso",
+    "creator": "House editorial",
+    "method": "espresso",
+    "style": "Conventional",
+    "description": "A familiar 1:2 reference point for dialing in a new bag.",
+    "verification": "template",
+    "source": {
+      "title": "Espresso Recipes: Time",
+      "publisher": "Barista Hustle",
+      "url": "https://www.baristahustle.com/espresso-recipes-time/",
+      "date": "2017-01-30",
+      "version": "Editorial baseline; the dose and yield are not the article's example",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Espresso machine, grinder, suitably rated basket and scale.",
+    "published": "The article describes aiming for a yield by weight and using a pump-on-to-pump-off time window as feedback.",
+    "limits": "The category has no universal ratio, dose, temperature or timing range.",
+    "editorial": "18 g in, 36 g out and 25–32 seconds are initial targets, not pass/fail criteria.",
+    "settings": { "dose": 18, "amount": 36, "temperature": null, "timeMin": 25, "timeMax": 32, "preinfusion": null, "profile": "none" },
+    "steps": [
+      { "text": "Distribute and tamp the grounds in a basket suited to the dose." },
+      { "text": "Tare the cup and start the timer with pump activation, including pre-infusion if used." },
+      { "text": "Stop near the beverage target. Record the final mass and elapsed time separately." }
+    ]
+  },
+  {
+    "id": "espresso-ristretto",
+    "name": "Ristretto",
+    "creator": "House editorial",
+    "method": "espresso",
+    "style": "Short shot",
+    "description": "A shorter beverage target to explore concentration and texture.",
+    "verification": "template",
+    "source": {
+      "title": "Ristretto",
+      "publisher": "Barista Hustle glossary",
+      "url": "https://www.baristahustle.com/glossary/ristretto/",
+      "date": null,
+      "version": "Editorial starting template",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Espresso machine, grinder, suitably rated basket and scale.",
+    "published": "Barista Hustle defines the style by reducing the amount of water used relative to espresso.",
+    "limits": "There is no single published dose, yield or time for all ristretto shots.",
+    "editorial": "Try 18 g in and 25.2 g out. Use the time window to compare shots, not to infer flavor or extraction.",
+    "settings": { "dose": 18, "amount": 25.2, "temperature": null, "timeMin": 20, "timeMax": 32, "preinfusion": null, "profile": "none" },
+    "steps": [
+      { "text": "Prepare the puck and tare the cup under the group." },
+      { "text": "Start the timer with the pump. Stop at the shorter beverage target and taste alongside your usual shot." }
+    ]
+  },
+  {
+    "id": "espresso-lungo",
+    "name": "Lungo",
+    "creator": "House editorial",
+    "method": "espresso",
+    "style": "Long shot",
+    "description": "A longer beverage target, pulled through the puck rather than diluted after.",
+    "verification": "template",
+    "source": {
+      "title": "Lungo",
+      "publisher": "Barista Hustle glossary",
+      "url": "https://www.baristahustle.com/glossary/lungo/",
+      "date": null,
+      "version": "Editorial starting template",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Espresso machine, grinder, suitably rated basket and scale.",
+    "published": "The glossary describes a longer shot, typically above three times dose by beverage mass.",
+    "limits": "This description is not a universal threshold. Time does not follow from yield alone.",
+    "editorial": "Try 18 g in and 57.6 g out. Compare with a shorter shot at the same dose before making another adjustment.",
+    "settings": { "dose": 18, "amount": 57.6, "temperature": null, "timeMin": 25, "timeMax": 42, "preinfusion": null, "profile": "none" },
+    "steps": [
+      { "text": "Prepare the puck and tare the cup." },
+      { "text": "Start the timer with the pump. Pull to the longer beverage target without adding bypass water." }
+    ]
+  },
+  {
+    "id": "espresso-turbo",
+    "name": "Turbo-Style Shot",
+    "creator": "House editorial",
+    "method": "espresso",
+    "style": "Fast shot",
+    "description": "A fast, longer shot experiment with a coarser grind.",
+    "verification": "template",
+    "source": {
+      "title": "Systematically Improving Espresso: Insights from Mathematical Modeling and Experiment",
+      "publisher": "Cameron et al., Matter",
+      "url": "https://doi.org/10.1016/j.matt.2019.12.019",
+      "date": "2020-03",
+      "version": "Study citation verified; editorial example, not the lab protocol",
+      "retrieved": "2026-12-08"
+    },
+    "equipment": "Espresso machine, grinder and scale. Only consider pressure changes on compatible equipment per the manufacturer.",
+    "published": "Related experimental research: Cameron and colleagues' paper on espresso modeling and experiments.",
+    "limits": "The citation metadata was checked; the lab protocol is not reproduced. ‘Turbo’ does not define a standard shot or guaranteed extraction.",
+    "editorial": "16 g in, 48 g out, 12–20 seconds: a fast-shot experiment. Try a coarser setting on your own grinder. No pressure is assumed or applied.",
+    "settings": { "dose": 16, "amount": 48, "temperature": null, "timeMin": 12, "timeMax": 20, "preinfusion": null, "profile": "none" },
+    "steps": [
+      { "text": "Use an appropriate basket and try a coarser setting than your conventional shot." },
+      { "text": "Start the timer with the pump. Pull to the target mass, then measure time and taste before adjusting again." }
+    ]
+  }
+]

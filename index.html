@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f3ec">
+    <meta name="description" content="A coffee recipe library, brewing workbench, and personal brew journal.">
+    <title>Coffee Workbench</title>
+    <link rel="icon" href="./art/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a href="#workbench" class="skip">Skip to the workbench</a>
+    <header class="masthead">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Home"><img src="./art/mark.svg" alt="" width="36" height="36"><span data-brand></span></a>
+        <nav aria-label="Main navigation">
+          <a class="nav-current" href="#workbench">Workbench</a>
+          <button type="button" data-action="journal">Brew journal</button>
+          <button type="button" data-action="about">About</button>
+        </nav>
+        <span class="header-note"><span></span> SMALL BATCH, BETTER BREWS</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> THE COFFEE WORKBENCH</p>
+          <h1 id="hero-title">Brew with<br><em>intention.</em></h1>
+          <p>Find a trusted recipe, make it yours, and learn something from every cup.</p>
+        </div>
+        <img class="hero-art" src="./art/workbench.svg" alt="">
+        <span class="hero-index">FIG. 01 <i></i> THE SLOW POUR</span>
+      </section>
+
+      <section id="workbench" aria-label="Coffee workbench" tabindex="-1">
+        <div class="method-bar">
+          <div class="method-tabs" role="tablist" aria-label="Brewing method">
+            <button type="button" id="method-v60" role="tab" aria-selected="true" aria-controls="method-panel" data-action="method" data-value="v60"><span data-icon="dripper"></span> V60</button>
+            <button type="button" id="method-espresso" role="tab" aria-selected="false" aria-controls="method-panel" data-action="method" data-value="espresso" tabindex="-1"><span data-icon="cup"></span> Espresso</button>
+          </div>
+          <span class="method-note">01 / DISCOVER <b>·</b> 02 / ADAPT <b>·</b> 03 / BREW</span>
+        </div>
+        <p id="loading" role="status">Loading the recipe library…</p>
+        <div id="library-error" role="alert" hidden></div>
+        <div id="method-panel" role="tabpanel" aria-labelledby="method-v60" class="workspace" hidden>
+          <section class="library" aria-labelledby="library-title">
+            <div class="section-kicker">01 / PICK A STARTING POINT</div>
+            <h2 id="library-title">Recipe library</h2>
+            <p class="section-intro">Published methods and honest starting templates.</p>
+            <div class="library-tools">
+              <label class="search"><span data-icon="search"></span><input type="search" id="search" aria-label="Search recipes" placeholder="Search recipes"></label>
+              <label class="filter"><span data-icon="filter"></span><select id="filter" aria-label="Filter recipes"></select></label>
+            </div>
+            <p class="result-count" id="result-count" role="status"></p>
+            <div class="recipe-list" id="recipes"></div>
+            <button class="text-button coverage" type="button" data-action="about">How we choose recipes <span aria-hidden="true">↗</span></button>
+          </section>
+
+          <section class="bench" aria-labelledby="bench-title">
+            <div class="section-kicker">02 / MAKE IT YOURS</div>
+            <h2 id="bench-title" tabindex="-1">Brew setup</h2>
+            <p class="section-intro">A baseline to start from, room to make it yours.</p>
+            <div class="panel" id="setup"></div>
+            <div id="schedule"></div>
+            <section class="panel timer-panel" id="brew" aria-labelledby="brew-title">
+              <div class="section-kicker">03 / BREW &amp; REFLECT</div>
+              <h2 id="brew-title">Brew timer</h2>
+              <div id="timer"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="./"><img src="./art/mark.svg" alt="" width="28" height="28"><span data-brand></span></a>
+      <p>Change one thing. Taste again.</p>
+      <button type="button" class="text-button" data-action="about">Sources &amp; approach ↗</button>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close dialog" data-icon="close"></button></form></div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
