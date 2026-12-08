@@ -16,6 +16,7 @@ export const beanDefaults = {
 export const round = (n) => Math.round((n + Number.EPSILON) * 10) / 10;
 export const ratioOf = (s) => s.amount / s.dose;
 export const hotWater = (s) => round(s.amount - s.ice - s.bypass);
+export const fourSixFirstGroup = (s) => round(hotWater(s) * 0.4);
 const bounded = (n, min, max) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
 const measured = (n, min, max) => bounded(n, min, max) && round(n) === n;
 const text = (value) => typeof value === 'string';
@@ -96,7 +97,7 @@ function validateCore(method, s) {
 
   const amounts = s.steps.map((step) => step.grams);
   if (s.allocation === 'four-six') {
-    check(amounts.length === 5 && s.steps[0].kind === 'pour' && round(amounts[0] + amounts[1]) === round(hotWater(s) * 0.4)
+    check(amounts.length === 5 && s.steps[0].kind === 'pour' && round(amounts[0] + amounts[1]) === fourSixFirstGroup(s)
       && round(Math.max(...amounts.slice(2)) - Math.min(...amounts.slice(2))) <= 0.1,
     '4:6 needs two pours totaling 40% and three equal pours of the remaining 60% (within 0.1 g).');
   }
@@ -201,7 +202,7 @@ function reallocate(recipe, s) {
   check(hot > 0, 'Ice and bypass must leave water for the coffee bed.');
   let quantities;
   if (s.allocation === 'four-six') {
-    const first = round(hot * 0.4);
+    const first = fourSixFirstGroup(s);
     const share = s.firstShare ?? recipe.steps[0].grams / (recipe.steps[0].grams + recipe.steps[1].grams);
     quantities = [...apportion(first, [share, 1 - share]), ...apportion(round(hot - first), [1, 1, 1])];
   } else if (s.allocation === 'hoffmann') {
@@ -311,8 +312,9 @@ export function updateBrew(recipe, previous, field, value) {
         if (key === 'grams') {
           check(measured(value, 0.1, hotWater(s)), 'Enter a positive amount in tenths of a gram.');
           if (s.allocation === 'four-six') {
-            check(Number(index) === 0 && value < round(hotWater(s) * 0.4), 'Only the first 4:6 pour can be edited, and it must be smaller than the full 40% group.');
-            s.firstShare = value / round(hotWater(s) * 0.4);
+            const firstGroup = fourSixFirstGroup(s);
+            check(Number(index) === 0 && value < firstGroup, 'Only the first 4:6 pour can be edited, and it must be smaller than the full 40% group.');
+            s.firstShare = value / firstGroup;
             reallocate(recipe, s);
           } else {
             check(s.allocation === 'custom' && s.steps.length > 1, 'Switch to custom allocation before editing individual amounts.');

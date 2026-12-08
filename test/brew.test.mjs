@@ -1,5 +1,5 @@
 import {
-  validateLibrary, validateAdaptation, fresh, updateBrew, hotWater, cumulative, ratioOf, extractionYield,
+  validateLibrary, validateAdaptation, fresh, updateBrew, hotWater, fourSixFirstGroup, cumulative, ratioOf, extractionYield,
 } from '../brew.mjs';
 
 const node = typeof process !== 'undefined' && process.versions?.node;
@@ -82,6 +82,24 @@ test('4:6 rounds without losing water and keeps its two groups after an override
   s = updateBrew(r, s, 'lock', 'amount');
   s = updateBrew(r, s, 'amount', 316.4);
   equal(values(s, 'grams'), [50, 76.6, 63.3, 63.3, 63.2]);
+});
+
+test('4:6 taste changes offset the second pour and survive scaling and saving', () => {
+  const r = get('kasuya-46-hariology');
+  const baseline = fresh(r);
+  const sweeter = updateBrew(r, baseline, 'step.0.grams', 40);
+  const brighter = updateBrew(r, sweeter, 'step.0.grams', 65);
+  equal(values(sweeter, 'grams'), [40, 80, 60, 60, 60]);
+  equal(cumulative(brighter.steps).map((step) => step.target), [65, 120, 180, 240, 300]);
+  equal(values(brighter, 'start'), values(baseline, 'start'));
+  equal(values(brighter, 'duration'), values(baseline, 'duration'));
+  equal(values(fresh(r), 'grams'), [50, 70, 60, 60, 60]);
+
+  const saved = validateAdaptation(r, JSON.parse(JSON.stringify(brighter)));
+  const iced = updateBrew(r, saved, 'ice', 75.4);
+  equal(fourSixFirstGroup(iced), 89.8);
+  equal(values(iced, 'grams'), [48.6, 41.2, 45, 44.9, 44.9]);
+  rejects(() => updateBrew(r, iced, 'step.0.grams', 89.8), /smaller than the full 40% group/);
 });
 
 test('iced accounting separates hot water, ice, bypass and scale targets', () => {

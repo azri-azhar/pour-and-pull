@@ -2,6 +2,8 @@
 
 Tuang dan Tarik is a single-page V60 and espresso workbench. Pick a recipe, compare it with an adaptation, brew against a timer, then log the measured result and one adjustment for next time.
 
+[Open the live demo](https://azri-azhar.github.io/pour-and-pull/)
+
 ## Screenshots
 
 **Desktop:** The V60 recipe library sits beside the brew setup.
@@ -47,6 +49,7 @@ The file is a JSON array. Each entry has:
 
 - **V60:** `total water = dose × ratio` when holding ratio. Brew water through the bed is `total water − ice − bypass`; rinse water doesn't count. The timeline's cumulative targets count just water added through the bed, tared after adding ice to the server.
 - **Dose scaling:** Hold ratio to scale mass; hold water or yield to keep that mass and derive the ratio. Water splits scale with the total. Ordinary pours keep their proportions; supported named methods keep their specific rules. Whole tenths of a gram are apportioned so the sum stays exact. A custom mass edit offsets another pour as shown in the step editor. Brew durations do not scale with dose, and impossible combinations are rejected.
+- **4:6 taste adjustment:** In **My adaptation**, preview a smaller first pour for sweetness or a larger one for acidity, following [Kasuya's directional guidance](https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-tetsu-kasuya). **Apply pour split** offsets the second pour to keep the first two at 40% of hot water through the bed. The final three equal pours and all timings stay unchanged. This is an experiment, not a prediction or a body control.
 - **Espresso:** `beverage yield = dose × ratio` when holding ratio. Yield and dose never calculate shot time.
 - **Extraction:** With measured dry dose, beverage mass and beverage TDS (%), estimated extraction yield (%) is `beverage mass × TDS (%) ÷ dry dose`. Strength means dissolved concentration, not perceived acidity, bitterness, sweetness, body or total extraction.
 

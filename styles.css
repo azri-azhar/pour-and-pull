@@ -129,6 +129,8 @@ fieldset.step-fields .fields { margin-top: 0; }
 .setup-error, #library-error { font-size: .87rem; color: #803b25; background: #f8e9dd; border-radius: 7px; padding: .55rem .75rem; margin-top: .68rem; overflow-wrap: anywhere; }
 .schedule-head { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .45rem; }
 .schedule-metrics { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+.four-six-adjustment h4 { font-size: .9rem; }
+.four-six-adjustment .metric { margin-top: .6rem; }
 .timeline { display: flex; align-items: stretch; border-radius: 6px; overflow: hidden; height: 12px; margin: .9rem 0 .2rem; background: #f3ebe0; }
 .timeline > span { flex-shrink: 0; background: #aa6347; border-right: 1px solid var(--surface); }
 .timeline > span.bloom { background: #ca9a72; }

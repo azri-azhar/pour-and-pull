@@ -1,6 +1,6 @@
 import { brand } from './config.mjs';
 import {
-  ranges, patterns, agitations, statuses, equipmentDefaults, beanDefaults, round, ratioOf, hotWater,
+  ranges, patterns, agitations, statuses, equipmentDefaults, beanDefaults, round, ratioOf, hotWater, fourSixFirstGroup,
   cumulative, validateLibrary, fresh, validateAdaptation, updateBrew, extractionYield,
 } from './brew.mjs';
 
@@ -32,6 +32,7 @@ const stepClock = (n) => `${clock(n)}${n % 1 ? `.${Math.round(n % 1 * 10)}` : ''
 const changed = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
 const targetLabel = (method) => method === 'v60' ? 'Total water' : 'Beverage yield';
 const settingId = (key) => `field-${key.replaceAll('.', '-')}`;
+const splitKey = 'four-six-preview';
 const disabled = (value) => value ? ' disabled' : '';
 const button = (label, action, glyph, extra = '') => `<button type="button" class="button${action === 'save' || action === 'start' ? ' primary' : ''}" data-action="${action}" ${extra}>${glyph ? icon(glyph) : ''}${label}</button>`;
 const external = (url, label) => `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('external')}</a>`;
@@ -149,12 +150,13 @@ function renderLibrary(focusId) {
   if (focusId) $(focusId)?.focus({ preventScroll: true });
 }
 
-function metric({ label, key, value, bounds, unit, step = 0.1, off = false, nullable = false }) {
+function metric({ label, key, value, bounds, unit, step = 0.1, off = false, nullable = false, describedBy }) {
   const id = settingId(key);
   const [min, max] = bounds;
+  const description = describedBy ? ` aria-describedby="${describedBy}"` : '';
   return `<div class="metric"><div class="metric-head"><label for="${id}">${label}</label>
-    <span class="number-box"><input type="number" id="${id}" data-field="${key}" value="${value ?? ''}" min="${min}" max="${max}" step="${step}"${nullable ? ' placeholder="—" data-nullable' : ''}${disabled(off || original)}>${unit ? `<span aria-hidden="true">${unit}</span>` : ''}</span></div>
-    <input type="range" aria-label="${label} slider" id="${id}-range" data-field="${key}" value="${value ?? min}" min="${min}" max="${max}" step="${step}"${disabled(off || original || value === null)}></div>`;
+    <span class="number-box"><input type="number" id="${id}" data-field="${key}" value="${value ?? ''}" min="${min}" max="${max}" step="${step}"${description}${nullable ? ' placeholder="—" data-nullable' : ''}${disabled(off || original)}>${unit ? `<span aria-hidden="true">${unit}</span>` : ''}</span></div>
+    <input type="range" aria-label="${label} slider" id="${id}-range" data-field="${key}" value="${value ?? min}" min="${min}" max="${max}" step="${step}"${description}${disabled(off || original || value === null)}></div>`;
 }
 function field(label, key, value, type = 'text', opts = {}) {
   const id = settingId(key);
@@ -340,6 +342,25 @@ function timeline(steps, finish) {
     <div class="timeline-caption"><span>0:00 · timer starts</span><span>${stepClock(end)} · ${finish ? 'finish check' : 'pour schedule only'}</span></div>
     <p class="micro">Thin marks show an untimed pour start. Bar widths otherwise show active pour time, not drawdown.</p>`;
 }
+function fourSixPreview(s, firstPour) {
+  const group = fourSixFirstGroup(s);
+  const state = firstPour === s.steps[0].grams ? 'Current split' : 'Preview';
+  return `${state}: Pour 1 ${fmt(firstPour)} g → ${fmt(firstPour)} g on the scale; Pour 2 +${fmt(group - firstPour)} g → ${fmt(group)} g on the scale.`;
+}
+
+function renderFourSixAdjustment(s) {
+  const firstPour = s.steps[0].grams;
+  const max = round(fourSixFirstGroup(s) - 0.1);
+  return `<div class="advanced four-six-adjustment">
+    <h4>Taste direction: Sweeter to brighter</h4>
+    <p class="micro" id="four-six-guidance">Kasuya suggests a smaller first pour for more perceived sweetness and a larger one for more acidity. Start with a small change and compare; this is not a taste prediction. ${external(recipe.source.url, 'Recipe source')}</p>
+    ${metric({ label: 'First pour (g)', key: splitKey, value: firstPour, bounds: [0.1, max], unit: 'g', off: max === 0.1, describedBy: 'four-six-guidance' })}
+    <p class="micro" id="four-six-targets" aria-live="polite">${fourSixPreview(s, firstPour)}</p>
+    <p class="micro">Only the first two pours change. They still add up to 40% of the hot water through the bed. The final three pours and the timing stay fixed; this is not a body or strength control.</p>
+    ${max > 0.1 ? `<div class="actions">${button('Apply pour split', 'apply-four-six', null, 'id="apply-four-six" disabled')}</div>` : '<p class="micro">Increase hot water through the bed to make room for a different split.</p>'}
+  </div>`;
+}
+
 function renderSchedule(s) {
   if (method === 'espresso') {
     const capabilities = s.gear.profiling === 'both' ? ['pressure', 'flow'] : s.gear.profiling === 'none' ? [] : [s.gear.profiling];
@@ -384,6 +405,7 @@ function renderSchedule(s) {
     ${s.ice ? '<p class="micro">Put the ice in the server before taring. Targets below count hot water added to the brewer only.</p>' : ''}
     ${s.bypass ? `<p class="micro">Add ${fmt(s.bypass)} g directly to the beverage after drawdown. This is separate from the hot-pour targets.</p>` : ''}
     ${timeline(steps, s.finish)}
+    ${fourSix && !original ? renderFourSixAdjustment(s) : ''}
     <ol class="steps">
       ${steps.map((step, i) => {
         const name = stepName(step, i, steps);
@@ -703,6 +725,9 @@ document.addEventListener('click', async (event) => {
       if (next) commitSetting(next.key, next.value);
       break;
     }
+    case 'apply-four-six':
+      commitSetting('step.0.grams', $(settingId(splitKey)).valueAsNumber, settingId(splitKey));
+      break;
     case 'custom':
       commitSetting('allocation', 'custom', settingId('schedule'));
       break;
@@ -777,7 +802,17 @@ document.addEventListener('submit', (event) => {
 document.addEventListener('input', (event) => {
   const input = event.target;
   if (input.id === 'search' && recipe) renderLibrary();
-  if (input.type === 'range') $(settingId(input.dataset.field)).value = input.value;
+  const key = input.dataset.field;
+  if (input.type === 'range') $(settingId(key)).value = input.value;
+  if (key === splitKey) {
+    const s = settings();
+    const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
+    const value = input.valueAsNumber;
+    if (valid) $(`${settingId(key)}-range`).value = input.value;
+    $('four-six-targets').textContent = valid ? fourSixPreview(s, value) :
+      `Enter ${input.min}–${input.max} g in tenths of a gram so both pours have water.`;
+    $('apply-four-six').disabled = !valid || value === s.steps[0].grams;
+  }
 });
 document.addEventListener('pointerdown', () => { pointerDown = true; }, true);
 for (const name of ['pointerup', 'pointercancel']) {
@@ -790,7 +825,7 @@ document.addEventListener('change', (event) => {
   const input = event.target;
   if (input.id === 'filter' && recipe) renderLibrary();
   const key = input.dataset.field;
-  if (!key) return;
+  if (!key || key === splitKey) return;
   if (!input.validity.valid) {
     validationMessage = input.validationMessage;
     queueBenchRender();
@@ -804,7 +839,8 @@ document.addEventListener('change', (event) => {
   commitSetting(key, key === 'ratio' && value === Number(ratio(ratioTarget)) ? ratioTarget : value, undefined, true);
 });
 document.addEventListener('keydown', (event) => {
-  if (event.target.matches('input[data-field]:not([type="range"]):not([type="checkbox"])') && event.key === 'Enter') {
+  if (event.target.matches('input[data-field]:not([type="range"]):not([type="checkbox"])') &&
+      event.target.dataset.field !== splitKey && event.key === 'Enter') {
     event.preventDefault();
     event.target.dispatchEvent(new Event('change', { bubbles: true }));
   }
